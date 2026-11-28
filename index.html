@@ -1482,6 +1482,32 @@ function updateInverterModal(){
 
  document.getElementById("invPvStringDetails").innerHTML=
   details || "<div class='monitor-value'>Нет активных стрингов</div>";
+ 
+ // Главный экран Deye
+ document.getElementById("deyePvPower").textContent=
+  live.dc.toFixed(2)+" kW";
+
+ document.getElementById("deyePvDetails").textContent=
+  maxVoltage.toFixed(0)+" V · "+totalCurrent.toFixed(2)+" A";
+
+ document.getElementById("deyeGridPower").textContent=
+  live.ac.toFixed(2)+" kW";
+
+ document.getElementById("deyeBatteryPower").textContent=
+  "0.00 kW";
+
+ document.getElementById("deyeBatteryLevel").textContent=
+  state.battery?"Заряд пока не рассчитан":"Не установлена";
+
+ document.getElementById("deyeLoadPower").textContent=
+  "0.00 kW";
+
+ document.getElementById("deyeStatus").textContent=
+  live.ac>0.01?"ON · НОРМАЛЬНАЯ РАБОТА":"ОЖИДАНИЕ";
+
+ document.getElementById("deyeClock").textContent=
+  new Date().toLocaleString("uk-UA",{timeZone:"Europe/Kyiv"});
+
 
 
  // Сеть AC
