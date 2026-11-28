@@ -1510,6 +1510,9 @@ function updateInverterModal(){
  document.getElementById("deyePvDetails").textContent=
   maxVoltage.toFixed(0)+" V · "+totalCurrent.toFixed(2)+" A";
 
+ document.getElementById("deyeInstalledPower").textContent=
+ getInstalledPower().toFixed(2)+" kWp";
+
  document.getElementById("deyeGridPower").textContent=
   live.ac.toFixed(2)+" kW";
 
