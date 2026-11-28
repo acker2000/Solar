@@ -1422,7 +1422,7 @@ function closeInverterModal(){
 // Обновление показаний большого экрана
 
 function updateInverterModal(){
- const live=getSolarOutput();
+ const live=getSolarOutput(Date.now());
 
  // Главная
  document.getElementById("modalInstalled").textContent=
