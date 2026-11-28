@@ -465,6 +465,28 @@ try{
 
 if(!Array.isArray(state.panels))state.panels=[];
 if(!Array.isArray(state.inverters))state.inverters=[];
+ // ОДНОРАЗОВОЕ УДАЛЕНИЕ СТАРЫХ ПАНЕЛЕЙ С ВОЗВРАТОМ
+if(state.panelTypesCleaned!==true){
+ const refundPrices={
+  450:2000,
+  585:2400,
+  600:2700
+ };
+
+ let refund=0;
+
+ state.panels=state.panels.filter(p=>{
+  const watt=Number(p.watt);
+
+  if(watt===645)return true;
+
+  refund+=refundPrices[watt]||0;
+  return false;
+ });
+
+ state.money+=refund;
+ state.panelTypesCleaned=true;
+}
  state.panels.forEach((p,i)=>{
  p.x=-5+(i%5)*2.0;
  p.z=-5+Math.floor(i/5)*1.8;
