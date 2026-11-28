@@ -1753,9 +1753,6 @@ function updateUI(){
  document.getElementById("day").textContent=state.day;
  document.getElementById("money").textContent=
   "₴"+Math.floor(state.money).toLocaleString("ru-RU");
- document.getElementById("installed").textContent=
-  getInstalledPower().toFixed(2)+" кВт";
- document.getElementById("power").textContent=live.ac.toFixed(2)+" кВт";
  document.getElementById("dcPower").textContent=live.dc.toFixed(2)+" кВт";
  document.getElementById("acPower").textContent=live.ac.toFixed(2)+" кВт";
  document.getElementById("gridPower").textContent=live.grid.toFixed(2)+" кВт";
