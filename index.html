@@ -1488,6 +1488,34 @@ function showInverterPage(page){
 
  document.getElementById(pages[page]).style.display="block";
 }
+ const inverterMenuPages=[
+ "overview","pv","ac","battery","stats","settings"
+];
+
+const inverterMenuNames=[
+ "Главная","PV","Сеть AC","Батарея","Статистика","Настройки"
+];
+
+let inverterMenuIndex=0;
+
+function moveInverterMenu(direction){
+ inverterMenuIndex+=direction;
+
+ if(inverterMenuIndex<0){
+  inverterMenuIndex=inverterMenuPages.length-1;
+ }
+
+ if(inverterMenuIndex>=inverterMenuPages.length){
+  inverterMenuIndex=0;
+ }
+
+ document.getElementById("invControlStatus").textContent=
+  "Выбран раздел: "+inverterMenuNames[inverterMenuIndex];
+}
+
+function confirmInverterMenu(){
+ showInverterPage(inverterMenuPages[inverterMenuIndex]);
+}
 // Распознавание нажатия на 3D-дисплей
 const inverterRaycaster=new THREE.Raycaster();
 const inverterPointer=new THREE.Vector2();
