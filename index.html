@@ -944,10 +944,11 @@ surface.add(cells);
 
  // Данные на дисплее
  const displayCanvas=document.createElement("canvas");
- displayCanvas.width=512;
- displayCanvas.height=352;
+ displayCanvas.width=1024;
+displayCanvas.height=704;
 
  const displayCtx=displayCanvas.getContext("2d");
+  displayCtx.scale(2,2);
 
  const displayTexture=new THREE.CanvasTexture(displayCanvas);
 
