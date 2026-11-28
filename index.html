@@ -311,17 +311,46 @@ margin-bottom:6px;pointer-events:auto;font-size:10px">
  ▶ ВЫБРАНО: Главная
 </div>
 
-  <div id="invPageOverview">
-   <div class="monitor-value">
-    <span>ОБЩАЯ МОЩНОСТЬ ПАНЕЛЕЙ</span>
-    <b id="modalInstalled">0.00 kWp</b>
-   </div>
-   <div class="monitor-value">
-    <span>ТЕКУЩАЯ ГЕНЕРАЦИЯ</span>
-    <b id="modalOutput">0.00 kW</b>
-   </div>
-   <div class="monitor-footer">Состояние: <b>Нормальная работа</b></div>
+ 
+<div id="invPageOverview">
+ <div style="display:flex;justify-content:space-between;align-items:center;color:#173c50;font-size:12px;font-weight:bold;margin-bottom:10px">
+  <span id="deyeClock">28/11/2026 12:00</span>
+  <span>⚙</span>
+ </div>
+
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center;color:#173c50">
+
+  <div style="background:#d9f5f7;border-radius:50%;width:118px;height:118px;margin:auto;display:flex;flex-direction:column;justify-content:center;border:5px solid #40b9a2">
+   <b style="font-size:14px">☀ PV</b>
+   <b id="deyePvPower" style="font-size:17px">0.00 kW</b>
+   <span id="deyePvDetails" style="font-size:10px">0 V · 0 A</span>
   </div>
+
+  <div style="background:#d9f5f7;border-radius:50%;width:118px;height:118px;margin:auto;display:flex;flex-direction:column;justify-content:center;border:5px solid #40b9a2">
+   <b style="font-size:14px">⚡ СЕТЬ</b>
+   <b id="deyeGridPower" style="font-size:17px">0.00 kW</b>
+   <span style="font-size:10px">AC · 50 Hz</span>
+  </div>
+
+  <div style="background:#d9f5f7;border-radius:50%;width:118px;height:118px;margin:auto;display:flex;flex-direction:column;justify-content:center;border:5px solid #40b9a2">
+   <b style="font-size:14px">🔋 БАТАРЕЯ</b>
+   <b id="deyeBatteryPower" style="font-size:17px">0.00 kW</b>
+   <span id="deyeBatteryLevel" style="font-size:10px">Не установлена</span>
+  </div>
+
+  <div style="background:#d9f5f7;border-radius:50%;width:118px;height:118px;margin:auto;display:flex;flex-direction:column;justify-content:center;border:5px solid #40b9a2">
+   <b style="font-size:14px">🏠 НАГРУЗКА</b>
+   <b id="deyeLoadPower" style="font-size:17px">0.00 kW</b>
+   <span style="font-size:10px">Потребление</span>
+  </div>
+
+ </div>
+
+ <div style="text-align:center;margin:12px auto 0;background:#d9f5f7;color:#168c62;border-radius:30px;padding:8px;width:75%;font-weight:bold">
+  ● <span id="deyeStatus">ON · НОРМАЛЬНАЯ РАБОТА</span>
+ </div>
+</div>
+
 
   <div id="invPagePv" style="display:none">
    <div class="monitor-value"><span>Мощность PV</span><b id="invPvPower">0.00 kW</b></div>
