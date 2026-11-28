@@ -299,6 +299,15 @@ margin-bottom:6px;pointer-events:auto;font-size:10px">
    <button onclick="showInverterPage('stats')">Статистика</button>
    <button onclick="showInverterPage('settings')">Настройки</button>
   </div>
+  <div style="display:flex;justify-content:center;gap:12px;margin:12px 0">
+ <button onclick="moveInverterMenu(-1)">▲</button>
+ <button onclick="confirmInverterMenu()">OK</button>
+ <button onclick="moveInverterMenu(1)">▼</button>
+ <button onclick="showInverterPage('overview')">Назад</button>
+</div>
+<div id="invControlStatus" style="text-align:center;color:#7fffc0;font-size:13px;margin-bottom:12px">
+ Выбран раздел: Главная
+</div>
 
   <div id="invPageOverview">
    <div class="monitor-value">
