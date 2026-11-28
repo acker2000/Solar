@@ -298,8 +298,17 @@ margin-bottom:6px;pointer-events:auto;font-size:10px">
  <button onclick="moveInverterMenu(1)">▼</button>
  <button onclick="showInverterPage('overview')">Назад</button>
 </div>
-<div id="invControlStatus" style="text-align:center;color:#7fffc0;font-size:13px;margin-bottom:12px">
- Выбран раздел: Главная
+<div id="invControlStatus" style="
+ text-align:center;
+ color:#48f0a4;
+ background:#071b22;
+ border:1px solid #48f0a4;
+ border-radius:10px;
+ padding:12px;
+ font-size:15px;
+ font-weight:bold;
+ margin-bottom:12px">
+ ▶ ВЫБРАНО: Главная
 </div>
 
   <div id="invPageOverview">
@@ -1508,7 +1517,7 @@ function moveInverterMenu(direction){
  }
 
  document.getElementById("invControlStatus").textContent=
-  "Выбран раздел: "+inverterMenuNames[inverterMenuIndex];
+  "▶ ВЫБРАНО: "+inverterMenuNames[inverterMenuIndex];
 }
 
 function confirmInverterMenu(){
