@@ -214,6 +214,11 @@ button b{display:block;color:#7fffc0;margin-top:4px}
  <div class="top">
   <div class="stat"><span class="symbol">📅</span>ДАТА (КИЕВ)<b id="gameDate">20 ноя 2026</b></div>
   <div class="stat"><span class="symbol">💰</span>БАЛАНС<b id="money">₴100 000</b></div>
+  <div class="stat">
+ <span class="symbol">💵</span>
+ ПРОДАЖИ
+ <b id="salesTotal">₴0</b>
+</div>
   </div>
 
  <!-- КНОПКИ УПРАВЛЕНИЯ -->
@@ -1743,8 +1748,9 @@ function updateUI(){
  document.getElementById("gridPower").textContent=live.grid.toFixed(2)+" кВт";
  document.getElementById("weather").textContent=state.weather;
  document.getElementById("energy").textContent=state.energy.toFixed(1)+" кВт·ч";
- document.getElementById("income").textContent=
-  "₴"+Math.floor(state.totalSold*8).toLocaleString("ru-RU");
+ const sales="₴"+Math.floor(state.totalSold*8).toLocaleString("ru-RU");
+document.getElementById("income").textContent=sales;
+document.getElementById("salesTotal").textContent=sales;
 }
 
 /* СООБЩЕНИЯ */
