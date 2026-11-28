@@ -1320,10 +1320,11 @@ if(inverterObjects.length&&panelObjects.length){
  }
 }
 rebuild();
- alert("Панелей: "+state.panels.length+
-"\nУстановленная мощность: "+getInstalledPower()+" кВт"+
-"\nАктивная мощность: "+getActivePanelPower()+" кВт"+
-"\nИнвертор: "+getInverterPower()+" кВт");
+const test=getSolarOutput();
+alert("PV: "+test.dc.toFixed(2)+" кВт"+
+"\nAC: "+test.ac.toFixed(2)+" кВт"+
+"\nЭнергия: "+state.energy.toFixed(2)+" кВт·ч"+
+"\nПродано: "+state.totalSold.toFixed(2)+" кВт·ч");
 
 /* КАМЕРА: ОДИН ПАЛЕЦ — ПЕРЕМЕЩЕНИЕ, ДВА — ЗУМ */
 const cameraTarget=new THREE.Vector3(0,0,0);
