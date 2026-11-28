@@ -1320,6 +1320,7 @@ if(inverterObjects.length&&panelObjects.length){
  }
 }
 rebuild();
+ alert("Панелей: "+state.panels.length+"\nДанные: "+JSON.stringify(state.panels.slice(0,3)));
 
 /* КАМЕРА: ОДИН ПАЛЕЦ — ПЕРЕМЕЩЕНИЕ, ДВА — ЗУМ */
 const cameraTarget=new THREE.Vector3(0,0,0);
