@@ -1320,7 +1320,10 @@ if(inverterObjects.length&&panelObjects.length){
  }
 }
 rebuild();
- alert("Панелей: "+state.panels.length+"\nДанные: "+JSON.stringify(state.panels.slice(0,3)));
+ alert("Панелей: "+state.panels.length+
+"\nУстановленная мощность: "+getInstalledPower()+" кВт"+
+"\nАктивная мощность: "+getActivePanelPower()+" кВт"+
+"\nИнвертор: "+getInverterPower()+" кВт");
 
 /* КАМЕРА: ОДИН ПАЛЕЦ — ПЕРЕМЕЩЕНИЕ, ДВА — ЗУМ */
 const cameraTarget=new THREE.Vector3(0,0,0);
