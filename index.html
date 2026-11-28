@@ -1424,13 +1424,12 @@ function closeInverterModal(){
 function updateInverterModal(){
  const live=getSolarOutput(Date.now());
 
- // Главная
- document.getElementById("modalInstalled").textContent=
-  getInstalledPower().toFixed(2)+" kWp";
+  // Главная
+  const installedEl=document.getElementById("modalInstalled");
+  if(installedEl)installedEl.textContent=getInstalledPower().toFixed(2)+" kWp";
 
- document.getElementById("modalOutput").textContent=
-  live.ac.toFixed(2)+" kW";
-
+  const outputEl=document.getElementById("modalOutput");
+  if(outputEl)outputEl.textContent=live.ac.toFixed(2)+" kW";
  // PV — солнечные панели
  document.getElementById("invPvPower").textContent=
   live.dc.toFixed(2)+" kW";
