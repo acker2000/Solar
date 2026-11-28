@@ -928,7 +928,7 @@ surface.add(cells);
 
  // Дисплей
  const screen=new THREE.Mesh(
-  new THREE.BoxGeometry(.72,.44,.025),
+  new THREE.BoxGeometry(.64,.39,.025),
   new THREE.MeshBasicMaterial({color:0x061b20})
  );
  screen.position.set(0,1.78,.415);
@@ -936,7 +936,7 @@ surface.add(cells);
 
  // Рамка дисплея
  const frame=new THREE.Mesh(
-  new THREE.BoxGeometry(.76,.50,.018),
+  new THREE.BoxGeometry(.68,.45,.018),
   silver
  );
  frame.position.set(0,1.78,.395);
@@ -952,7 +952,7 @@ surface.add(cells);
  const displayTexture=new THREE.CanvasTexture(displayCanvas);
 
  const displayLabel=new THREE.Mesh(
-  new THREE.PlaneGeometry(.66,.44),
+  new THREE.PlaneGeometry(.59,.39),
   new THREE.MeshBasicMaterial({
    map:displayTexture,
    transparent:false
