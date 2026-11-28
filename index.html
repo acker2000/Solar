@@ -502,6 +502,19 @@ try{
  const saved=JSON.parse(localStorage.getItem(SAVE_KEY));
  if(saved)state={...state,...saved};
 }catch(e){console.warn("Ошибка чтения сохранения",e)}
+ 
+try{
+ const backupState=JSON.parse(localStorage.getItem(BACKUP_KEY));
+ const backupSales=Number(backupState?.totalSold);
+
+ if(Number(state.totalSold)<=0 && backupSales>0){
+  state.totalSold=backupSales;
+  console.log("Продажи восстановлены:",backupSales);
+ }
+}catch(e){
+ console.warn("Ошибка восстановления продаж",e);
+}
+
 
 if(!Array.isArray(state.panels))state.panels=[];
 if(!Array.isArray(state.inverters))state.inverters=[];
