@@ -1487,6 +1487,11 @@ function showInverterPage(page){
  });
 
  document.getElementById(pages[page]).style.display="block";
+
+inverterMenuIndex=inverterMenuPages.indexOf(page);
+
+document.getElementById("invControlStatus").textContent=
+ "Выбран раздел: "+inverterMenuNames[inverterMenuIndex];
 }
  const inverterMenuPages=[
  "overview","pv","ac","battery","stats","settings"
