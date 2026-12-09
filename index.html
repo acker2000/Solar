@@ -1371,20 +1371,18 @@ if(inverterObjects.length&&panelObjects.length){
  tray(-11,middleZ,mainX,middleZ,.18);
 }
 
- // Подключение к инвертору вдоль внутреннего забора
+ // Подключение к инвертору вдоль внешнего забора
 const nearest=inverterObjects[0];
-const fenceRouteX=8.4;
+const fenceX=11.4;
 
-// Поворот от основного лотка к забору
-tray(mainX,maxZ,fenceRouteX,maxZ,.42);
+// Поворот к внешнему забору
+tray(mainX,maxZ,fenceX,maxZ,.42);
 
-// Лоток вдоль забора до инвертора
-tray(fenceRouteX,maxZ,fenceRouteX,nearest.z,.42);
+// Прямой участок вдоль внешнего забора
+tray(fenceX,maxZ,fenceX,nearest.z,.42);
 
-// Последний поворот к инвертору
-tray(fenceRouteX,nearest.z,nearest.x-.5,nearest.z,.42);
- placed.push(trayGroup);
- scene.add(trayGroup);
+// Поворот к инвертору
+tray(fenceX,nearest.z,nearest.x-.5,nearest.z,.42);
 }
 
  if(transformerPosition&&inverterObjects.length){
