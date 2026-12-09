@@ -1314,6 +1314,8 @@ function rebuild(){
  const panelObjects=[];
  state.panels.forEach(p=>{
   const obj=makePanel(p.x,p.z,p.watt);
+obj.userData.editorPanel=true;
+obj.userData.panelIndex=panelObjects.length;
   placed.push(obj);panelObjects.push(obj);
  });
 
@@ -1432,6 +1434,59 @@ function pinchDistance(){
 }
 
 const canvas=renderer.domElement;
+// РЕДАКТОР ПАНЕЛЕЙ
+let editorMode=false;
+let selectedPanel=null;
+let dragOffset=new THREE.Vector3();
+const editorRaycaster=new THREE.Raycaster();
+const editorPointer=new THREE.Vector2();
+const editorPlane=new THREE.Plane(
+ new THREE.Vector3(0,1,0),0
+);
+const editorHit=new THREE.Vector3();
+
+function toggleEditor(){
+ editorMode=!editorMode;
+ selectedPanel=null;
+
+ const btn=document.getElementById("editorToggleBtn");
+ btn.textContent=editorMode
+  ?"✖ ВЫЙТИ ИЗ СТРОИТЕЛЬСТВА"
+  :"🛠 СТРОИТЕЛЬСТВО";
+
+ notify(editorMode
+  ?"Выбери панель и перемещай пальцем"
+  :"Режим строительства выключен");
+}
+
+function editorSelect(e){
+ const rect=canvas.getBoundingClientRect();
+ editorPointer.x=((e.clientX-rect.left)/rect.width)*2-1;
+ editorPointer.y=-((e.clientY-rect.top)/rect.height)*2+1;
+
+ editorRaycaster.setFromCamera(editorPointer,camera);
+ const hits=editorRaycaster.intersectObjects(placed,true);
+ const hit=hits.find(h=>{
+  let o=h.object;
+  while(o){
+   if(o.userData.editorPanel)return true;
+   o=o.parent;
+  }
+  return false;
+ });
+
+ if(!hit)return false;
+
+ let obj=hit.object;
+ while(obj&&!obj.userData.editorPanel)obj=obj.parent;
+ if(!obj)return false;
+
+ selectedPanel=obj;
+ editorRaycaster.ray.intersectPlane(editorPlane,editorHit);
+ dragOffset.copy(obj.position).sub(editorHit);
+ notify("Панель выбрана");
+ return true;
+}
 canvas.style.touchAction="none";
 canvas.addEventListener("contextmenu",e=>e.preventDefault());
 
