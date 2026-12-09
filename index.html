@@ -809,19 +809,8 @@ const sunBall=new THREE.Mesh(new THREE.SphereGeometry(1.7,24,24),
  new THREE.MeshBasicMaterial({color:0xffdf88}));
 scene.add(sunBall);
 
-/* ФОНАРИ */
-const lamps=[];
-for(const x of [-6,6]){
- for(const z of [-6,0,6]){
-  cylinder(.055,.08,2.7,metalMat,x,1.35,z);
-  box(.65,.12,.35,material(0x293b40),x,2.65,z);
-  const light=new THREE.PointLight(0xffd58a,0,9);
-  light.position.set(x,2.5,z);scene.add(light);lamps.push(light);
- }
-}
 
 /* ОБОРУДОВАНИЕ */
-
 
 function makePanel(x,z,watt){
  const g=new THREE.Group();
