@@ -1374,6 +1374,10 @@ if(inverterObjects.length&&panelObjects.length){
  // Подключение основного лотка к инвертору
 const nearest=inverterObjects[0];
 tray(mainX,nearest.z,nearest.x-.5,nearest.z,.42);
+
+// Добавляем все кабельные лотки в сцену
+placed.push(trayGroup);
+scene.add(trayGroup);
 }
 
  if(transformerPosition&&inverterObjects.length){
