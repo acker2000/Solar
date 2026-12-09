@@ -1930,6 +1930,7 @@ function notify(t){
 }
 
 /* ПОКУПКА ПАНЕЛЕЙ */
+
 function buyPanel(watt){
  const prices={450:2000,585:2400,600:2700,645:3100};
  const price=prices[watt];
@@ -1940,35 +1941,27 @@ function buyPanel(watt){
 
  const count=state.panels.length;
 
- // Максимум 120 панелей на двух участках
+ // Один большой массив: 10 колонок × 12 рядов
  if(count>=120)
-  return notify("Оба участка заполнены");
+  return notify("Массив заполнен");
 
- // По 60 панелей на каждый массив
-const secondPlot=count>=60;
-const localIndex=secondPlot?count-60:count;
+ const col=count%10;
+ const row=Math.floor(count/10);
 
-const col=localIndex%5;
-const row=Math.floor(localIndex/5);
+ // Зазор 2 см между панелями
+ const STEP_X=2.00;
+ const STEP_Z=1.14;
 
-let x,z;
+ const x=-10+col*STEP_X;
+ const z=-6.27+row*STEP_Z;
 
-if(!secondPlot){
-  // Первый массив — продолжаем старые ряды
-  x=-10+col*2.00;
-  z=-10+row*1.80;
-}else{
-  // Второй массив — справа
-  x=0+col*2.00;
-  z=-10+row*1.80;
-}
  state.money-=price;
 
  state.panels.push({
   watt,
   x,
   z,
-  plot:secondPlot?2:1
+  plot:1
  });
 
  rebuild();
@@ -1977,6 +1970,7 @@ if(!secondPlot){
 
  notify("Установлена панель "+watt+" Вт");
 }
+
 
 /* ИНВЕРТОРЫ */
 function buyInverter(kw){
