@@ -1933,17 +1933,45 @@ function notify(t){
 function buyPanel(watt){
  const prices={450:2000,585:2400,600:2700,645:3100};
  const price=prices[watt];
+
  if(!price)return;
- if(state.money<price)return notify("Недостаточно денег");
+ if(state.money<price)
+  return notify("Недостаточно денег");
 
  const count=state.panels.length;
- const x=-10+(count%5)*2.0;
-const z=-10+Math.floor(count/5)*1.8;
- if(z>5)return notify("Место на участке закончилось");
+
+ // Максимум 90 панелей на двух участках
+ if(count>=90)
+  return notify("Оба участка заполнены");
+
+ // Первые 45 панелей — первый участок
+ // Следующие 45 — второй участок справа
+ const secondPlot=count>=45;
+ const localIndex=secondPlot?count-45:count;
+
+ let x,z;
+
+ if(!secondPlot){
+  x=-10+(localIndex%5)*2.0;
+  z=-10+Math.floor(localIndex/5)*1.8;
+ }else{
+  x=0+(localIndex%5)*1.8;
+  z=-10+Math.floor(localIndex/5)*1.8;
+ }
 
  state.money-=price;
- state.panels.push({watt,x,z});
- rebuild();updateUI();save();
+
+ state.panels.push({
+  watt,
+  x,
+  z,
+  plot:secondPlot?2:1
+ });
+
+ rebuild();
+ updateUI();
+ save();
+
  notify("Установлена панель "+watt+" Вт");
 }
 
