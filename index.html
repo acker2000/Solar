@@ -796,6 +796,66 @@ function makeFence(){
 }
 makeFence();
 
+/* ВНУТРЕННИЙ ЗАБОР — ГРАНИЦА ЗОНЫ ИНВЕРТОРОВ */
+function makeInnerFence(){
+ const fenceMat=material(0x596568,.7,.65);
+ const postMat=material(0x303b3e,.55,.7);
+
+ // Концы внутреннего ограждения
+ const A={x:-8,z:12};
+ const B={x:12,z:-8};
+
+ const dx=B.x-A.x;
+ const dz=B.z-A.z;
+ const length=Math.hypot(dx,dz);
+ const angle=Math.atan2(dx,dz);
+ const sections=Math.ceil(length/3);
+ const group=new THREE.Group();
+
+ // Столбы через 3 метра
+ for(let i=0;i<=sections;i++){
+  const t=Math.min(i*3/length,1);
+  const x=A.x+dx*t;
+  const z=A.z+dz*t;
+
+  const post=new THREE.Mesh(
+   new THREE.CylinderGeometry(.075,.075,1.9,12),
+   postMat
+  );
+  post.position.set(x,.95,z);
+  group.add(post);
+ }
+
+ // Секции между столбами
+ for(const y of [.18,.9,1.65]){
+  const rail=new THREE.Mesh(
+   new THREE.BoxGeometry(length,.07,.07),
+   fenceMat
+  );
+  rail.position.set((A.x+B.x)/2,y,(A.z+B.z)/2);
+  rail.rotation.y=angle;
+  group.add(rail);
+ }
+
+ // Металлическая сетка
+ for(let d=.3;d<length;d+=.3){
+  const t=d/length;
+  const x=A.x+dx*t;
+  const z=A.z+dz*t;
+
+  const bar=new THREE.Mesh(
+   new THREE.CylinderGeometry(.012,.012,1.48,6),
+   fenceMat
+  );
+  bar.position.set(x,.92,z);
+  group.add(bar);
+ }
+
+ scene.add(group);
+}
+makeInnerFence();
+
+
 
 /* ЗВЁЗДЫ */
 const starPositions=[];
