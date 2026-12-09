@@ -1940,24 +1940,24 @@ function buyPanel(watt){
 
  const count=state.panels.length;
 
- // Максимум 90 панелей на двух участках
- if(count>=90)
+ // Максимум 120 панелей на двух участках
+ if(count>=120)
   return notify("Оба участка заполнены");
 
- // Первые 45 панелей — первый участок
- // Следующие 45 — второй участок справа
- const secondPlot=count>=45;
- const localIndex=secondPlot?count-45:count;
+ // Первые 60 панелей — первый участок
+ // Следующие 60 — второй участок справа
+ const secondPlot=count>=60;
+ const localIndex=secondPlot?count-60:count;
 
  let x,z;
 
- if(!secondPlot){
-  x=-10+(localIndex%5)*2.1;
-  z=-10+Math.floor(localIndex/5)*2.1;
- }else{
-  x=0+(localIndex%5)*2.1;
-  z=-10+Math.floor(localIndex/5)*2.1;
- }
+if(!secondPlot){
+  x=-10+(localIndex%5)*2.00;
+  z=-10+Math.floor(localIndex/5)*1.14;
+}else{
+  x=0+(localIndex%5)*2.00;
+  z=-10+Math.floor(localIndex/5)*1.14;
+}
 
  state.money-=price;
 
