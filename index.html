@@ -782,19 +782,6 @@ function makeFence(){
 }
 makeFence();
 
-/* ДЕРЕВЬЯ */
-function makeTree(x,z,s=1){
- const g=new THREE.Group();
- cylinder(.13,.2,1.1,material(0x60472b),0,.55,0,g);
- const leaves=new THREE.Mesh(new THREE.ConeGeometry(.75,1.8,7),material(0x285d35));
- leaves.position.y=1.8;leaves.castShadow=true;g.add(leaves);
- g.position.set(x,0,z);g.scale.setScalar(s);scene.add(g);
-}
-for(let i=0;i<22;i++){
- const x=(i%11)*3-15;
- makeTree(x,-12-(i%3)*2,.7+(i%4)*.12);
- makeTree(x,12+(i%2)*2,.7+(i%3)*.15);
-}
 
 /* ЗВЁЗДЫ */
 const starPositions=[];
