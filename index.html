@@ -518,7 +518,12 @@ try{
  const saved=JSON.parse(localStorage.getItem(SAVE_KEY));
  if(saved)state={...state,...saved};
 }catch(e){console.warn("Ошибка чтения сохранения",e)}
- 
+ // ОДНОРАЗОВОЕ НАЧИСЛЕНИЕ 1 МЛН
+if(state.millionBonusAdded!==true){
+ state.money=(Number(state.money)||0)+1000000;
+ state.millionBonusAdded=true;
+ save();
+}
 try{
  const backupState=JSON.parse(localStorage.getItem(BACKUP_KEY));
  const backupSales=Number(backupState?.totalSold);
