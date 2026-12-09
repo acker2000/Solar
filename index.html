@@ -567,10 +567,19 @@ if(state.panelTypesCleaned!==true){
  state.money+=refund;
  state.panelTypesCleaned=true;
 }
-state.panels.forEach((p,i)=>{
- if(!Number.isFinite(p.x)) p.x=-10+(i%5)*2.0;
- if(!Number.isFinite(p.z)) p.z=-10+Math.floor(i/5)*1.8;
-});
+// ОДНОРАЗОВАЯ ПЕРЕСТАНОВКА 120 ПАНЕЛЕЙ
+if(state.panelSpacing180!==true){
+
+ state.panels.forEach((p,i)=>{
+  const col=i%10;
+  const row=Math.floor(i/10);
+
+  p.x=-10.5+col*2.00;
+  p.z=-10.5+row*1.8;
+ });
+
+ state.panelSpacing180=true;
+}
 save();
 if(!state.lastTime)state.lastTime=Date.now();
 if(!state.lastKyivDate)state.lastKyivDate=kyivParts(Date.now()).date;
