@@ -1948,26 +1948,20 @@ function buyPanel(watt){
 const secondPlot=count>=60;
 const localIndex=secondPlot?count-60:count;
 
-// 5 колонок × 12 рядов
 const col=localIndex%5;
 const row=Math.floor(localIndex/5);
-
-const PANEL_GAP=0.02;
-const STEP_X=2.00;
-const STEP_Z=1.14;
 
 let x,z;
 
 if(!secondPlot){
-  // Первый массив слева
-  x=-10+col*STEP_X;
-  z=-6+row*STEP_Z;
+  // Первый массив — продолжаем старые ряды
+  x=-10+col*2.00;
+  z=-10+row*1.80;
 }else{
-  // Второй массив справа
-  x=1+col*STEP_X;
-  z=-6+row*STEP_Z;
+  // Второй массив — справа
+  x=0+col*2.00;
+  z=-10+row*1.80;
 }
-
  state.money-=price;
 
  state.panels.push({
