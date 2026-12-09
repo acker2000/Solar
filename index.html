@@ -1554,8 +1554,6 @@ function removePointer(e){
  pointers.delete(e.pointerId);
  previousPinch=pointers.size===2?pinchDistance():0;
 }
- previousPinch=pointers.size===2?pinchDistance():0;
-}
 canvas.addEventListener("pointerup",removePointer);
 canvas.addEventListener("pointercancel",removePointer);
 canvas.addEventListener("lostpointercapture",removePointer);
