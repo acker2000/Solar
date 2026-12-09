@@ -1374,7 +1374,8 @@ if(inverterObjects.length&&panelObjects.length){
  // Подключение основного лотка к инвертору
 const nearest=inverterObjects[0];
 tray(mainX,nearest.z,nearest.x-.5,nearest.z,.42);
-
+placed.push(trayGroup);
+scene.add(trayGroup);
  if(transformerPosition&&inverterObjects.length){
   const group=new THREE.Group();
   inverterObjects.forEach((inv,i)=>{
