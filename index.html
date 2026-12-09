@@ -249,7 +249,7 @@ margin-bottom:6px;pointer-events:auto;font-size:10px">
   <div id="currentCity">Киев, Украина</div>
 </div>
   <div id="info">
-   <span>Участок: <b>12 × 12</b></span>
+   <span>Участок: <b>24 × 24</b></span>
    <span>Продажа: <b>₴8/кВт·ч</b></span>
    <span>Автопродажа: <b>ВКЛ</b></span>
   </div>
@@ -748,22 +748,28 @@ function cylinder(r1,r2,h,mat,x,y,z,parent=scene){
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(100,100),grassMat);
 ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
 
-
-
 /* ДОРОГА */
-box(3,.035,28,material(0x777a72),-9,.02,0);
-for(let z=-12;z<13;z+=2)box(.12,.04,.8,material(0xe2d6a2),-9,.05,z);
+box(3,.035,28,material(0x777a72),-15.5,.02,0);
+for(let z=-12;z<13;z+=2)
+ box(.12,.04,.8,material(0xe2d6a2),-15.5,.05,z);
 
 /* ЗАБОР */
 function makeFence(){
  const f=material(0x777f7c,.65,.7);
- for(let i=-7;i<=7;i++){
-  for(const z of [-7,7])cylinder(.045,.045,1.2,f,i,.6,z);
-  for(const x of [-7,7])cylinder(.045,.045,1.2,f,x,.6,i);
+
+ for(let i=-12;i<=12;i++){
+  for(const z of [-12,12])
+   cylinder(.045,.045,1.2,f,i,.6,z);
+
+  for(const x of [-12,12])
+   cylinder(.045,.045,1.2,f,x,.6,i);
  }
+
  for(const y of [.35,.85]){
-  box(14,.035,.035,f,0,y,-7);box(14,.035,.035,f,0,y,7);
-  box(.035,.035,14,f,-7,y,0);box(.035,.035,14,f,7,y,0);
+  box(24,.035,.035,f,0,y,-12);
+  box(24,.035,.035,f,0,y,12);
+  box(.035,.035,24,f,-12,y,0);
+  box(.035,.035,24,f,12,y,0);
  }
 }
 makeFence();
@@ -1393,8 +1399,8 @@ canvas.addEventListener("pointermove",e=>{
   const forwardZ=-Math.cos(cameraTheta);
   cameraTarget.x+=(-dx*rightX+dy*forwardX)*scale;
   cameraTarget.z+=(-dx*rightZ+dy*forwardZ)*scale;
-  cameraTarget.x=Math.max(-12,Math.min(12,cameraTarget.x));
-  cameraTarget.z=Math.max(-12,Math.min(12,cameraTarget.z));
+  cameraTarget.x=Math.max(-18,Math.min(18,cameraTarget.x));
+cameraTarget.z=Math.max(-18,Math.min(18,cameraTarget.z));
   updateCameraPosition();
 
  }else if(pointers.size>=2){
