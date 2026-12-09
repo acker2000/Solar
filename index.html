@@ -543,9 +543,9 @@ if(state.panelTypesCleaned!==true){
  state.money+=refund;
  state.panelTypesCleaned=true;
 }
- state.panels.forEach((p,i)=>{
- p.x=-5+(i%5)*2.0;
- p.z=-5+Math.floor(i/5)*1.8;
+state.panels.forEach((p,i)=>{
+ p.x=-10+(i%5)*2.0;
+ p.z=-10+Math.floor(i/5)*1.8;
 });
 save();
 if(!state.lastTime)state.lastTime=Date.now();
@@ -1318,7 +1318,7 @@ if(inverterObjects.length&&panelObjects.length){
 
  for(let i=0;i<rows.length-1;i++){
  const middleZ=(rows[i]+rows[i+1])/2;
- tray(-6,middleZ,mainX,middleZ,.18);
+ tray(-11,middleZ,mainX,middleZ,.18);
 }
 
  // Подключение основного лотка к инвертору
@@ -1786,8 +1786,8 @@ function buyPanel(watt){
  if(state.money<price)return notify("Недостаточно денег");
 
  const count=state.panels.length;
- const x=-5+(count%5)*2.0;
- const z=-5+Math.floor(count/5)*1.8;
+ const x=-10+(count%5)*2.0;
+const z=-10+Math.floor(count/5)*1.8;
  if(z>5)return notify("Место на участке закончилось");
 
  state.money-=price;
