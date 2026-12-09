@@ -761,23 +761,37 @@ for(let z=-13;z<=13;z+=3){
 }
 
 
-/* ЗАБОР */
+/* УЛУЧШЕННЫЙ ПРОМЫШЛЕННЫЙ ЗАБОР */
 function makeFence(){
- const f=material(0x777f7c,.65,.7);
+ const fenceMat=material(0x596568,.7,.65);
+ const postMat=material(0x303b3e,.55,.7);
 
- for(let i=-12;i<=12;i++){
-  for(const z of [-12,12])
-   cylinder(.045,.045,1.2,f,i,.6,z);
-
-  for(const x of [-12,12])
-   cylinder(.045,.045,1.2,f,x,.6,i);
+ // Основные опорные столбы
+ for(let i=-12;i<=12;i+=3){
+  for(const z of [-12,12]){
+   cylinder(.075,.075,1.9,postMat,i,.95,z);
+  }
+  for(const x of [-12,12]){
+   cylinder(.075,.075,1.9,postMat,x,.95,i);
+  }
  }
 
- for(const y of [.35,.85]){
-  box(24,.035,.035,f,0,y,-12);
-  box(24,.035,.035,f,0,y,12);
-  box(.035,.035,24,f,-12,y,0);
-  box(.035,.035,24,f,12,y,0);
+ // Горизонтальные металлические перекладины
+ for(const y of [.18,.9,1.65]){
+  box(24,.07,.07,fenceMat,0,y,-12);
+  box(24,.07,.07,fenceMat,0,y,12);
+  box(.07,.07,24,fenceMat,-12,y,0);
+  box(.07,.07,24,fenceMat,12,y,0);
+ }
+
+ // Вертикальные элементы металлической сетки
+ for(let i=-11.7;i<=11.7;i+=.3){
+  for(const z of [-12,12]){
+   cylinder(.012,.012,1.55,fenceMat,i,.92,z);
+  }
+  for(const x of [-12,12]){
+   cylinder(.012,.012,1.55,fenceMat,x,.92,i);
+  }
  }
 }
 makeFence();
