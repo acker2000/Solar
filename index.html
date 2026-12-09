@@ -544,8 +544,8 @@ if(state.panelTypesCleaned!==true){
  state.panelTypesCleaned=true;
 }
 state.panels.forEach((p,i)=>{
- p.x=-10+(i%5)*2.0;
- p.z=-10+Math.floor(i/5)*1.8;
+ if(!Number.isFinite(p.x)) p.x=-10+(i%5)*2.0;
+ if(!Number.isFinite(p.z)) p.z=-10+Math.floor(i/5)*1.8;
 });
 save();
 if(!state.lastTime)state.lastTime=Date.now();
