@@ -1371,19 +1371,9 @@ if(inverterObjects.length&&panelObjects.length){
  tray(-11,middleZ,mainX,middleZ,.18);
 }
 
- // Подключение к инвертору вдоль внешнего забора
+ // Подключение основного лотка к инвертору
 const nearest=inverterObjects[0];
-const fenceX=11.4;
-
-// Поворот к внешнему забору
-tray(mainX,maxZ,fenceX,maxZ,.42);
-
-// Прямой участок вдоль внешнего забора
-tray(fenceX,maxZ,fenceX,nearest.z,.42);
-
-// Поворот к инвертору
-tray(fenceX,nearest.z,nearest.x-.5,nearest.z,.42);
-}
+tray(mainX,nearest.z,nearest.x-.5,nearest.z,.42);
 
  if(transformerPosition&&inverterObjects.length){
   const group=new THREE.Group();
