@@ -820,20 +820,70 @@ function makeFence(){
 }
 makeFence();
 
-/* СЕТКА НА ЗЕМЛЕ */
+/* ЧЁРНАЯ СЕТКА С НУМЕРАЦИЕЙ */
 function makeGroundGrid(){
+
  const grid=new THREE.GridHelper(
   24,24,
-  0x667477,
-  0x667477
+  0x000000,
+  0x000000
  );
- grid.position.set(0,.035,0);
- grid.material.transparent=true;
- grid.material.opacity=.35;
- scene.add(grid);
-}
-makeGroundGrid();
 
+ grid.position.y=.035;
+
+ if(Array.isArray(grid.material)){
+  grid.material.forEach(m=>{
+   m.color.set(0x000000);
+   m.transparent=true;
+   m.opacity=.8;
+  });
+ }else{
+  grid.material.color.set(0x000000);
+  grid.material.transparent=true;
+  grid.material.opacity=.8;
+ }
+
+ scene.add(grid);
+
+ let number=1;
+
+ for(let z=0;z<24;z++){
+  for(let x=0;x<24;x++){
+
+   const canvas=document.createElement("canvas");
+   canvas.width=128;
+   canvas.height=64;
+
+   const ctx=canvas.getContext("2d");
+   ctx.fillStyle="#000000";
+   ctx.font="bold 34px Arial";
+   ctx.textAlign="center";
+   ctx.textBaseline="middle";
+   ctx.fillText(number,64,32);
+
+   const texture=new THREE.CanvasTexture(canvas);
+   const material=new THREE.SpriteMaterial({
+    map:texture,
+    transparent:true,
+    depthWrite:false
+   });
+
+   const label=new THREE.Sprite(material);
+   label.position.set(
+    -11.5+x,
+    .065,
+    -11.5+z
+   );
+   label.scale.set(.55,.28,1);
+
+   scene.add(label);
+
+   number++;
+  }
+ }
+}
+
+makeGroundGrid();
 
 /* ВНУТРЕННИЙ ЗАБОР — ПАРАЛЛЕЛЬНО ПРАВОЙ ГРАНИЦЕ */
 function makeInnerFence(){
