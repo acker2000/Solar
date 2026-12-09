@@ -748,10 +748,18 @@ function cylinder(r1,r2,h,mat,x,y,z,parent=scene){
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(100,100),grassMat);
 ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
 
-/* ДОРОГА */
-box(3,.035,28,material(0x777a72),-15.5,.02,0);
-for(let z=-12;z<13;z+=2)
- box(.12,.04,.8,material(0xe2d6a2),-15.5,.05,z);
+
+/* ДОРОГА — ЧЁРНЫЙ АСФАЛЬТ */
+const roadMat=material(0x171717);
+const whiteLine=material(0xffffff);
+
+box(3,.045,28,roadMat,-15.5,.025,0);
+
+/* БЕЛАЯ ПУНКТИРНАЯ РАЗМЕТКА ПО ЦЕНТРУ */
+for(let z=-13;z<=13;z+=3){
+ box(.13,.055,1.5,whiteLine,-15.5,.055,z);
+}
+
 
 /* ЗАБОР */
 function makeFence(){
