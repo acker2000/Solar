@@ -1495,13 +1495,31 @@ canvas.addEventListener("pointerdown",e=>{
  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
  if(pointers.size===2)previousPinch=pinchDistance();
  try{canvas.setPointerCapture(e.pointerId)}catch(err){}
-});
+});if(editorMode&&pointers.size===1){
+ editorSelect(e);
+}
 
 canvas.addEventListener("pointermove",e=>{
  if(!pointers.has(e.pointerId))return;
  const old=pointers.get(e.pointerId);
  pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+if(editorMode&&selectedPanel&&pointers.size===1){
+ const rect=canvas.getBoundingClientRect();
+ editorPointer.x=((e.clientX-rect.left)/rect.width)*2-1;
+ editorPointer.y=-((e.clientY-rect.top)/rect.height)*2+1;
 
+ editorRaycaster.setFromCamera(editorPointer,camera);
+
+ if(editorRaycaster.ray.intersectPlane(editorPlane,editorHit)){
+  selectedPanel.position.x=Math.max(-11,Math.min(11,editorHit.x+dragOffset.x));
+  selectedPanel.position.z=Math.max(-11,Math.min(11,editorHit.z+dragOffset.z));
+
+  const i=selectedPanel.userData.panelIndex;
+  state.panels[i].x=selectedPanel.position.x;
+  state.panels[i].z=selectedPanel.position.z;
+ }
+ return;
+}
  if(pointers.size===1){
   const dx=e.clientX-old.x;
   const dy=e.clientY-old.y;
@@ -1528,7 +1546,14 @@ cameraTarget.z=Math.max(-18,Math.min(18,cameraTarget.z));
 });
 
 function removePointer(e){
+ if(selectedPanel){
+  save();
+  selectedPanel=null;
+  notify("Расположение панели сохранено");
+ }
  pointers.delete(e.pointerId);
+ previousPinch=pointers.size===2?pinchDistance():0;
+}
  previousPinch=pointers.size===2?pinchDistance():0;
 }
 canvas.addEventListener("pointerup",removePointer);
