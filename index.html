@@ -1373,7 +1373,7 @@ const maxZ=Math.max(...state.panels.map(p=>p.z))+1;
 
  // Горизонтальный лоток к верхнему забору
 const nearest=inverterObjects[0];
-tray(mainX,11,nearest.x-.5,11,.42);
+tray(mainX,11,nearest.x-.5,-11,.42);
 // Добавляем все кабельные лотки в сцену
 placed.push(trayGroup);
 scene.add(trayGroup);
