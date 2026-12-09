@@ -539,6 +539,12 @@ try{
 
 if(!Array.isArray(state.panels))state.panels=[];
 if(!Array.isArray(state.inverters))state.inverters=[];
+// ОДНОРАЗОВОЕ УДАЛЕНИЕ СТАРЫХ ПАНЕЛЕЙ
+if(state.panelsCleared!==true){
+ state.panels=[];
+ state.panelsCleared=true;
+ save();
+}
  // ОДНОРАЗОВОЕ УДАЛЕНИЕ СТАРЫХ ПАНЕЛЕЙ С ВОЗВРАТОМ
 if(state.panelTypesCleaned!==true){
  const refundPrices={
