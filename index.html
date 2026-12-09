@@ -1676,9 +1676,6 @@ const daylight=isDay?1:
  moon.visible=!isDay||daylight<.08;
  stars.material.opacity=night>.7?night:0;
 
- lamps.forEach(l=>{
-  l.intensity=night>.45?1.8:0;
- });
 
  document.getElementById("clock").textContent=
   String(p.hour).padStart(2,"0")+":"+String(p.minute).padStart(2,"0");
