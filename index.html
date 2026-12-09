@@ -539,6 +539,12 @@ try{
 
 if(!Array.isArray(state.panels))state.panels=[];
 if(!Array.isArray(state.inverters))state.inverters=[];
+// ОДНОРАЗОВОЕ УДАЛЕНИЕ АККУМУЛЯТОРА БЕЗ ВОЗВРАТА
+if(state.batteryRemovedOnce!==true){
+ state.battery=false;
+ state.batteryRemovedOnce=true;
+ save();
+}
 // ОДНОРАЗОВОЕ УДАЛЕНИЕ СТАРЫХ ПАНЕЛЕЙ
 if(state.panelsCleared!==true){
  state.panels=[];
